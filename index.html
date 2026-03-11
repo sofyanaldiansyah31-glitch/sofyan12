@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Raya Idul Fitri - Sofyan</title>
+    <meta name="description" content="Kartu ucapan Hari Raya Idul Fitri dari Sofyan">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 30%, #0d3b3b 60%, #1a2a4a 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== STARS BACKGROUND ===== */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== FLOATING LANTERNS ===== */
+        .lantern {
+            position: fixed;
+            z-index: 1;
+            animation: floatLantern var(--float-duration) ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .lantern-body {
+            width: var(--lantern-size);
+            height: calc(var(--lantern-size) * 1.4);
+            background: linear-gradient(180deg, var(--lantern-color1), var(--lantern-color2));
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            position: relative;
+            box-shadow: 0 0 20px var(--lantern-glow), 0 0 40px var(--lantern-glow);
+            opacity: 0.7;
+        }
+
+        .lantern-body::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 8px;
+            background: linear-gradient(to bottom, #c4973b, #e6b84d);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .lantern-body::after {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 16px;
+            background: #c4973b;
+        }
+
+        .lantern-stripe {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lantern-stripe:nth-child(2) {
+            top: 40%;
+        }
+
+        .lantern-stripe:nth-child(3) {
+            top: 60%;
+        }
+
+        @keyframes floatLantern {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(var(--rotate-start));
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(var(--rotate-end));
+            }
+        }
+
+        /* ===== CRESCENT MOON ===== */
+        .moon-container {
+            position: fixed;
+            top: 40px;
+            right: 60px;
+            z-index: 1;
+            pointer-events: none;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        .crescent-moon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: -15px 10px 0 5px #f5d76e, -15px 10px 20px 5px rgba(245, 215, 110, 0.3);
+        }
+
+        .moon-star {
+            position: absolute;
+            color: #f5d76e;
+            font-size: 20px;
+            top: 10px;
+            right: -5px;
+            animation: moonStarPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.3);
+            }
+        }
+
+        @keyframes moonStarPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        /* ===== MOSQUE SILHOUETTE ===== */
+        .mosque-silhouette {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .mosque-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== FLOATING PARTICLES ===== */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp var(--p-duration) linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: var(--p-opacity);
+            }
+
+            90% {
+                opacity: var(--p-opacity);
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== SCENE CONTAINER ===== */
+        .scene {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 380px;
+            height: 500px;
+        }
+
+        /* ===== ENVELOPE ===== */
+        .envelope-wrapper {
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover:not(.opened) {
+            transform: scale(1.04);
+        }
+
+        .envelope {
+            width: 340px;
+            height: 220px;
+            position: relative;
+        }
+
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #1a6b4a, #0e4d34);
+            border-radius: 8px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .envelope-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 175, 55, 0.05) 10px, rgba(212, 175, 55, 0.05) 20px);
+        }
+
+        .envelope-border {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .envelope-border::before,
+        .envelope-border::after {
+            content: '✦';
+            position: absolute;
+            color: rgba(212, 175, 55, 0.5);
+            font-size: 10px;
+        }
+
+        .envelope-border::before {
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .envelope-border::after {
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Envelope flap */
+        .envelope-flap {
+            width: 100%;
+            height: 130px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            z-index: 15;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .flap-outer {
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-top: 130px solid #1a6b4a;
+            filter: brightness(0.9);
+        }
+
+        /* Wax seal */
+        .wax-seal {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #d4af37, #a0842a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Front panels */
+        .envelope-front-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-bottom: 120px solid #17804f;
+            z-index: 12;
+            filter: brightness(1.05);
+        }
+
+        .envelope-front-left {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-bottom: 110px solid transparent;
+            border-top: 110px solid transparent;
+            border-left: 170px solid #15704a;
+            z-index: 11;
+        }
+
+        .envelope-front-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-bottom: 110px solid transparent;
+            border-top: 110px solid transparent;
+            border-right: 170px solid #15704a;
+            z-index: 11;
+        }
+
+        /* Click hint */
+        .click-hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            animation: pulseHint 2s ease-in-out infinite;
+            white-space: nowrap;
+            transition: opacity 0.4s ease;
+        }
+
+        .click-hint .arrow {
+            display: inline-block;
+            animation: bounceArrow 1.5s ease-in-out infinite;
+            margin-right: 6px;
+        }
+
+        @keyframes pulseHint {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounceArrow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* ===== ENVELOPE OPEN ANIMATION ===== */
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+        }
+
+        .envelope-wrapper.opened .click-hint {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Phase 2: entire envelope fades out & shrinks */
+        .envelope-wrapper.vanishing {
+            animation: envelopeVanish 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes envelopeVanish {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            60% {
+                opacity: 0.5;
+                transform: scale(0.92) translateY(10px);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.7) translateY(30px);
+            }
+        }
+
+        .card {
+            position: absolute;
+            width: 360px;
+            max-height: 90vh; /* Ensure card doesn't exceed viewport height */
+            background: linear-gradient(180deg, #fffef5 0%, #fdf8e8 50%, #faf3d8 100%);
+            border-radius: 12px;
+            padding: 40px 30px 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.15);
+            z-index: 5;
+            overflow-y: auto; /* Add scrolling if content is too long for the mobile screen */
+            /* Start hidden (inside envelope) */
+            opacity: 0;
+            transform: scale(0.5) translateY(40px);
+            pointer-events: none;
+            transition: none;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1a6b4a, #d4af37, #1a6b4a);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1a6b4a, #d4af37, #1a6b4a);
+        }
+
+        /* Card appears */
+        .card.visible {
+            animation: cardAppear 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: auto;
+        }
+
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(40px);
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1.03) translateY(-10px);
+            }
+
+            70% {
+                transform: scale(0.99) translateY(3px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Card inner elements animate in sequence */
+        .card .card-element {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .card.visible .card-element {
+            animation: elementFadeIn 0.6s ease forwards;
+        }
+
+        .card.visible .card-element:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .card.visible .card-element:nth-child(6) {
+            animation-delay: 0.45s;
+        }
+
+        .card.visible .card-element:nth-child(7) {
+            animation-delay: 0.55s;
+        }
+
+        .card.visible .card-element:nth-child(8) {
+            animation-delay: 0.65s;
+        }
+
+        .card.visible .card-element:nth-child(9) {
+            animation-delay: 0.75s;
+        }
+
+        .card.visible .card-element:nth-child(10) {
+            animation-delay: 0.85s;
+        }
+
+        .card.visible .card-element:nth-child(11) {
+            animation-delay: 0.95s;
+        }
+
+        .card.visible .card-element:nth-child(12) {
+            animation-delay: 1.05s;
+        }
+
+        .card.visible .card-element:nth-child(13) {
+            animation-delay: 1.15s;
+        }
+
+        .card.visible .card-element:nth-child(14) {
+            animation-delay: 1.25s;
+        }
+
+        .card.visible .card-element:nth-child(15) {
+            animation-delay: 1.35s;
+        }
+
+        .card.visible .card-element:nth-child(16) {
+            animation-delay: 1.45s;
+        }
+
+        .card.visible .card-element:nth-child(17) {
+            animation-delay: 1.55s;
+        }
+
+        .card.visible .card-element:nth-child(18) {
+            animation-delay: 1.65s;
+        }
+
+        .card.visible .card-element:nth-child(19) {
+            animation-delay: 1.75s;
+        }
+
+        .card.visible .card-element:nth-child(20) {
+            animation-delay: 1.85s;
+        }
+
+        @keyframes elementFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card inner styling */
+        .card-ornament-top {
+            text-align: center;
+            color: #d4af37;
+            font-size: 14px;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+        }
+
+        .card-bismillah {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: #1a6b4a;
+            margin-bottom: 4px;
+            direction: rtl;
+        }
+
+        .card-bismillah-sub {
+            text-align: center;
+            font-size: 10px;
+            color: #999;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .card h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #1a6b4a;
+            text-align: center;
+            margin-bottom: 5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .card .hijri-year {
+            text-align: center;
+            font-size: 14px;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .card-divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 0 auto 15px;
+        }
+
+        .card p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #444;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .card .quran-verse {
+            font-family: 'Amiri', serif;
+            font-size: 18px;
+            color: #1a6b4a;
+            text-align: center;
+            direction: rtl;
+            line-height: 2;
+            margin: 12px 0 6px;
+            padding: 12px 16px;
+            border-left: 3px solid #d4af37;
+            border-right: 3px solid #d4af37;
+            background: rgba(26, 107, 74, 0.04);
+            border-radius: 4px;
+        }
+
+        .card .quran-translation {
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 4px;
+        }
+
+        .card .quran-ref {
+            font-size: 10px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .card .greeting-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 20px;
+            color: #1a6b4a;
+            text-align: center;
+            margin: 14px 0 6px;
+            direction: rtl;
+        }
+
+        .card .sender {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: #1a6b4a;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .card .sender::before {
+            content: '— ';
+            color: #d4af37;
+        }
+
+        .card .sender::after {
+            content: ' —';
+            color: #d4af37;
+        }
+
+        .card-ornament-bottom {
+            text-align: center;
+            color: #d4af37;
+            font-size: 14px;
+            letter-spacing: 8px;
+            margin-top: 12px;
+        }
+
+        /* Corner ornaments */
+        .card .corner-ornament {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0.12;
+        }
+
+        .card .corner-ornament svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .card .corner-ornament.tl {
+            top: 10px;
+            left: 10px;
+        }
+
+        .card .corner-ornament.tr {
+            top: 10px;
+            right: 10px;
+            transform: scaleX(-1);
+        }
+
+        .card .corner-ornament.bl {
+            bottom: 10px;
+            left: 10px;
+            transform: scaleY(-1);
+        }
+
+        .card .corner-ornament.br {
+            bottom: 10px;
+            right: 10px;
+            transform: scale(-1, -1);
+        }
+
+        /* ===== SPARKLE BURST ===== */
+        .sparkle-container {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0;
+        }
+
+        .sparkle-container.active {
+            opacity: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            font-size: 14px;
+            animation: sparkleOut 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes sparkleOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--sx), var(--sy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .envelope {
+                width: 290px;
+                height: 190px;
+            }
+
+            .envelope-front-bottom {
+                border-left: 145px solid transparent;
+                border-right: 145px solid transparent;
+                border-bottom: 100px solid #17804f;
+            }
+
+            .envelope-front-left {
+                border-left: 145px solid #15704a;
+                border-bottom: 95px solid transparent;
+                border-top: 95px solid transparent;
+            }
+
+            .envelope-front-right {
+                border-right: 145px solid #15704a;
+                border-bottom: 95px solid transparent;
+                border-top: 95px solid transparent;
+            }
+
+            .flap-outer {
+                border-left: 145px solid transparent;
+                border-right: 145px solid transparent;
+                border-top: 110px solid #1a6b4a;
+            }
+
+            .envelope-flap {
+                height: 110px;
+            }
+
+            .card {
+                width: 300px;
+                padding: 30px 22px 28px;
+            }
+
+            .card h1 {
+                font-size: 18px;
+            }
+
+            .card p {
+                font-size: 12px;
+            }
+
+            .card-bismillah {
+                font-size: 20px;
+            }
+
+            .moon-container {
+                top: 20px;
+                right: 20px;
+            }
+
+            .crescent-moon {
+                width: 50px;
+                height: 50px;
+                box-shadow: -10px 7px 0 3px #f5d76e, -10px 7px 15px 3px rgba(245, 215, 110, 0.3);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Stars -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Crescent Moon -->
+    <div class="moon-container">
+        <div class="crescent-moon"></div>
+        <div class="moon-star">★</div>
+    </div>
+
+    <!-- Floating Lanterns -->
+    <div id="lanternsContainer"></div>
+
+    <!-- Floating Particles -->
+    <div id="particlesContainer"></div>
+
+    <!-- Mosque Silhouette -->
+    <div class="mosque-silhouette">
+        <svg class="mosque-svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet" fill="rgba(255,255,255,0.6)">
+            <rect x="80" y="40" width="20" height="160" />
+            <polygon points="70,40 100,40 90,10" />
+            <circle cx="90" cy="8" r="5" />
+            <rect x="130" y="100" width="200" height="100" />
+            <ellipse cx="230" cy="100" rx="100" ry="60" />
+            <circle cx="230" cy="42" r="6" />
+            <rect x="228" y="48" width="4" height="14" />
+            <rect x="360" y="40" width="20" height="160" />
+            <polygon points="350,40 380,40 370,10" />
+            <circle cx="370" cy="8" r="5" />
+            <rect x="170" y="130" width="20" height="35" rx="10" opacity="0.3" />
+            <rect x="210" y="130" width="20" height="35" rx="10" opacity="0.3" />
+            <rect x="250" y="130" width="20" height="35" rx="10" opacity="0.3" />
+            <rect x="290" y="130" width="20" height="35" rx="10" opacity="0.3" />
+            <rect x="750" y="80" width="160" height="120" />
+            <ellipse cx="830" cy="80" rx="80" ry="50" />
+            <circle cx="830" cy="32" r="5" />
+            <rect x="828" y="37" width="4" height="12" />
+            <rect x="720" y="50" width="16" height="150" />
+            <polygon points="712,50 740,50 728,20" />
+            <circle cx="728" cy="18" r="4" />
+            <rect x="940" y="50" width="16" height="150" />
+            <polygon points="932,50 960,50 948,20" />
+            <circle cx="948" cy="18" r="4" />
+            <rect x="790" y="110" width="16" height="30" rx="8" opacity="0.3" />
+            <rect x="822" y="110" width="16" height="30" rx="8" opacity="0.3" />
+            <rect x="854" y="110" width="16" height="30" rx="8" opacity="0.3" />
+            <rect x="0" y="195" width="1200" height="5" opacity="0.3" />
+        </svg>
+    </div>
+
+    <!-- Main Scene -->
+    <div class="scene">
+        <!-- Envelope -->
+        <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="envelope-back">
+                    <div class="envelope-border"></div>
+                </div>
+                <div class="envelope-flap">
+                    <div class="flap-outer"></div>
+                </div>
+                <div class="wax-seal">☪</div>
+                <div class="envelope-front-left"></div>
+                <div class="envelope-front-right"></div>
+                <div class="envelope-front-bottom"></div>
+            </div>
+            <div class="click-hint">
+                <span class="arrow">☝</span> Ketuk amplop untuk membuka
+            </div>
+        </div>
+
+        <!-- Sparkle Burst -->
+        <div class="sparkle-container" id="sparkleBurst"></div>
+
+        <!-- Greeting Card (hidden inside envelope initially) -->
+        <div class="card" id="greetingCard">
+            <!-- Corner ornaments -->
+            <div class="corner-ornament tl">
+                <svg viewBox="0 0 40 40" fill="#1a6b4a">
+                    <path d="M0 0 Q20 5 20 20 Q5 20 0 0Z" />
+                    <circle cx="8" cy="8" r="2" />
+                </svg>
+            </div>
+            <div class="corner-ornament tr">
+                <svg viewBox="0 0 40 40" fill="#1a6b4a">
+                    <path d="M0 0 Q20 5 20 20 Q5 20 0 0Z" />
+                    <circle cx="8" cy="8" r="2" />
+                </svg>
+            </div>
+            <div class="corner-ornament bl">
+                <svg viewBox="0 0 40 40" fill="#1a6b4a">
+                    <path d="M0 0 Q20 5 20 20 Q5 20 0 0Z" />
+                    <circle cx="8" cy="8" r="2" />
+                </svg>
+            </div>
+            <div class="corner-ornament br">
+                <svg viewBox="0 0 40 40" fill="#1a6b4a">
+                    <path d="M0 0 Q20 5 20 20 Q5 20 0 0Z" />
+                    <circle cx="8" cy="8" r="2" />
+                </svg>
+            </div>
+
+            <div class="card-element card-ornament-top">✦ ✦ ✦</div>
+
+            <div class="card-element card-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="card-element card-bismillah-sub">Dengan Nama Allah Yang Maha Pengasih Lagi Maha Penyayang</div>
+
+            <div class="card-element">
+                <h1>Selamat Hari Raya<br>Idul Fitri</h1>
+            </div>
+
+            <div class="card-element hijri-year">1 Syawwal 1447 H</div>
+
+            <div class="card-element card-divider"></div>
+
+            <p class="card-element">
+                Taqabbalallahu minna wa minkum.<br>
+                Semoga ibadah kita selama Ramadhan<br>
+                diterima Allah ya! 🤲
+            </p>
+
+            <div class="card-element quran-verse">
+                خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ
+            </div>
+            <div class="card-element quran-translation">
+                "Jadilah pemaaf dan suruhlah orang<br>
+                mengerjakan yang makruf, serta jangan<br>
+                pedulikan orang-orang yang bodoh."
+            </div>
+            <div class="card-element quran-ref">(QS. Al-A'raf: 199)</div>
+
+            <p class="card-element">
+                Di hari yang spesial ini,<br>
+                aku mau minta maaf dari hati yang tulus<br>
+                kalau ada salah kata, sikap, atau hal<br>
+                yang pernah bikin nggak nyaman ya.
+            </p>
+
+            <div class="card-element greeting-arabic">عِيدٌ مُبَارَكٌ</div>
+
+            <p class="card-element">
+                Yuk, kita mulai lembaran baru<br>
+                dengan hati yang bersih dan lapang.<br>
+                Semoga silaturahmi kita makin erat ya! 🌙
+            </p>
+
+            <div class="card-element card-divider"></div>
+
+            <div class="card-element sender">Sofyan</div>
+
+            <div class="card-element card-ornament-bottom">✦ ✦ ✦</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== STARS =====
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 70 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // ===== LANTERNS =====
+        const lanternsContainer = document.getElementById('lanternsContainer');
+        const lanternConfigs = [
+            { left: '5%', top: '8%', size: '35px', c1: '#d4af37', c2: '#c49b2a', glow: 'rgba(212,175,55,0.3)', dur: '4s', rs: '-3deg', re: '3deg' },
+            { left: '15%', top: '15%', size: '25px', c1: '#e67e22', c2: '#d35400', glow: 'rgba(230,126,34,0.3)', dur: '5s', rs: '2deg', re: '-2deg' },
+            { left: '85%', top: '10%', size: '30px', c1: '#1a6b4a', c2: '#0e4d34', glow: 'rgba(26,107,74,0.3)', dur: '4.5s', rs: '-2deg', re: '4deg' },
+            { left: '92%', top: '20%', size: '22px', c1: '#d4af37', c2: '#b8972e', glow: 'rgba(212,175,55,0.3)', dur: '5.5s', rs: '3deg', re: '-1deg' },
+            { left: '75%', top: '5%', size: '28px', c1: '#e74c3c', c2: '#c0392b', glow: 'rgba(231,76,60,0.3)', dur: '3.8s', rs: '-1deg', re: '3deg' },
+            { left: '45%', top: '3%', size: '20px', c1: '#d4af37', c2: '#a0842a', glow: 'rgba(212,175,55,0.2)', dur: '6s', rs: '1deg', re: '-2deg' },
+        ];
+
+        lanternConfigs.forEach(cfg => {
+            const lantern = document.createElement('div');
+            lantern.classList.add('lantern');
+            lantern.style.left = cfg.left;
+            lantern.style.top = cfg.top;
+            lantern.style.setProperty('--lantern-size', cfg.size);
+            lantern.style.setProperty('--lantern-color1', cfg.c1);
+            lantern.style.setProperty('--lantern-color2', cfg.c2);
+            lantern.style.setProperty('--lantern-glow', cfg.glow);
+            lantern.style.setProperty('--float-duration', cfg.dur);
+            lantern.style.setProperty('--rotate-start', cfg.rs);
+            lantern.style.setProperty('--rotate-end', cfg.re);
+            lantern.innerHTML = `<div class="lantern-body"><div class="lantern-stripe"></div><div class="lantern-stripe"></div><div class="lantern-stripe"></div></div>`;
+            lanternsContainer.appendChild(lantern);
+        });
+
+        // ===== PARTICLES =====
+        const particlesContainer = document.getElementById('particlesContainer');
+        const particleSymbols = ['✦', '★', '☪', '✧', '⭐', '🌙'];
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.textContent = particleSymbols[Math.floor(Math.random() * particleSymbols.length)];
+            p.style.left = Math.random() * 100 + '%';
+            p.style.fontSize = (Math.random() * 12 + 8) + 'px';
+            p.style.color = ['#d4af37', '#f5d76e', '#1a6b4a', '#fff'][Math.floor(Math.random() * 4)];
+            const dur = Math.random() * 10 + 10;
+            p.style.setProperty('--p-duration', dur + 's');
+            p.style.setProperty('--p-opacity', (Math.random() * 0.5 + 0.2).toFixed(2));
+            p.style.animationDelay = Math.random() * 15 + 's';
+            particlesContainer.appendChild(p);
+        }
+
+        // ===== ENVELOPE OPEN LOGIC =====
+        let isOpened = false;
+
+        function openEnvelope() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const wrapper = document.getElementById('envelopeWrapper');
+            const card = document.getElementById('greetingCard');
+
+            // Phase 1: Open flap (0.6s)
+            wrapper.classList.add('opened');
+
+            // Phase 2: After flap opens, envelope vanishes
+            setTimeout(() => {
+                wrapper.classList.add('vanishing');
+                triggerSparkles();
+            }, 700);
+
+            // Phase 3: Card appears after envelope gone
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+                card.classList.add('visible');
+            }, 1300);
+        }
+
+        // ===== SPARKLES =====
+        function triggerSparkles() {
+            const burst = document.getElementById('sparkleBurst');
+            burst.innerHTML = '';
+            burst.classList.add('active');
+
+            const symbols = ['✦', '★', '☪', '✧', '🌙', '💫', '⭐'];
+            for (let i = 0; i < 24; i++) {
+                const s = document.createElement('div');
+                s.classList.add('sparkle');
+                s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const angle = (i / 24) * 360;
+                const dist = Math.random() * 150 + 80;
+                s.style.setProperty('--sx', Math.cos(angle * Math.PI / 180) * dist + 'px');
+                s.style.setProperty('--sy', Math.sin(angle * Math.PI / 180) * dist + 'px');
+                s.style.animationDelay = (Math.random() * 0.4) + 's';
+                s.style.color = ['#d4af37', '#f5d76e', '#fff', '#1a6b4a'][Math.floor(Math.random() * 4)];
+                burst.appendChild(s);
+            }
+
+            setTimeout(() => burst.classList.remove('active'), 2500);
+        }
+    </script>
+</body>
+
+</html>
